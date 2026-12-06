@@ -69,12 +69,22 @@ public class ToolAndArmorHelper {
 
 	@PublicApi
 	public DeferredHolder<Item, Item> sword(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		return gear("sword", baseName, factory, (id) -> new BreakableTool(properties.apply(id).sword(tier.get(), 3, -2.4F), tooltipConsumer));
+		return sword(baseName, tier, properties, factory, tooltipConsumer, BreakableTool::new);
+	}
+
+	@PublicApi
+	public DeferredHolder<Item, Item> sword(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer, GearConstructor constructor) {
+		return gear("sword", baseName, factory, (id) -> constructor.create(properties.apply(id).sword(tier.get(), 3, -2.4F), tooltipConsumer));
 	}
 
 	@PublicApi
 	public DeferredHolder<Item, Item> shield(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		return gear("shield", baseName, factory, (id) -> new BreakableShield(properties.apply(id)
+		return shield(baseName, tier, properties, factory, tooltipConsumer, BreakableShield::new);
+	}
+
+	@PublicApi
+	public DeferredHolder<Item, Item> shield(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer, GearConstructor constructor) {
+		return gear("shield", baseName, factory, (id) -> constructor.create(properties.apply(id)
 			.durability(tier.get().durability())
 			.repairable(tier.get().repairItems())
 			.equippableUnswappable(EquipmentSlot.OFFHAND)
@@ -98,39 +108,74 @@ public class ToolAndArmorHelper {
 
 	@PublicApi
 	public DeferredHolder<Item, Item> bow(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		return registerBow(Items.BOW, gear("bow", baseName, factory, (id) -> new BreakableBow(properties.apply(id).durability(tier.get().durability()).repairable(tier.get().repairItems()), tooltipConsumer)));
+		return bow(baseName, tier, properties, factory, tooltipConsumer, BreakableBow::new);
+	}
+
+	@PublicApi
+	public DeferredHolder<Item, Item> bow(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer, GearConstructor constructor) {
+		return registerBow(Items.BOW, gear("bow", baseName, factory, (id) -> constructor.create(properties.apply(id).durability(tier.get().durability()).repairable(tier.get().repairItems()), tooltipConsumer)));
 	}
 
 	@PublicApi
 	public DeferredHolder<Item, Item> xbow(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		return registerBow(Items.CROSSBOW, gear("xbow", baseName, factory, (id) -> new BreakableCrossbow(properties.apply(id).durability(tier.get().durability()).repairable(tier.get().repairItems()), tooltipConsumer)));
+		return xbow(baseName, tier, properties, factory, tooltipConsumer, BreakableCrossbow::new);
+	}
+
+	@PublicApi
+	public DeferredHolder<Item, Item> xbow(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer, GearConstructor constructor) {
+		return registerBow(Items.CROSSBOW, gear("xbow", baseName, factory, (id) -> constructor.create(properties.apply(id).durability(tier.get().durability()).repairable(tier.get().repairItems()), tooltipConsumer)));
 	}
 
 	@PublicApi
 	public DeferredHolder<Item, Item> axeHighTier(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		return axe(baseName, tier, 5.0F, -3.0F, properties, factory, tooltipConsumer);
+		return axeHighTier(baseName, tier, properties, factory, tooltipConsumer, BreakableSwordLikeAxe::new);
+	}
+
+	@PublicApi
+	public DeferredHolder<Item, Item> axeHighTier(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer, GearConstructor constructor) {
+		return axe(baseName, tier, 5.0F, -3.0F, properties, factory, tooltipConsumer, constructor);
 	}
 
 	@PublicApi
 	public DeferredHolder<Item, Item> axe(String baseName, Supplier<ToolMaterial> tier, float attackDamageBaseline, float attackSpeedBaseline, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		return gear("axe", baseName, factory, (id) -> new BreakableSwordLikeAxe(properties.apply(id).axe(tier.get(), attackDamageBaseline, attackSpeedBaseline), tooltipConsumer));
+		return axe(baseName, tier, attackDamageBaseline, attackSpeedBaseline, properties, factory, tooltipConsumer, BreakableSwordLikeAxe::new);
+	}
+
+	@PublicApi
+	public DeferredHolder<Item, Item> axe(String baseName, Supplier<ToolMaterial> tier, float attackDamageBaseline, float attackSpeedBaseline, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer, GearConstructor constructor) {
+		return gear("axe", baseName, factory, (id) -> constructor.create(properties.apply(id).axe(tier.get(), attackDamageBaseline, attackSpeedBaseline), tooltipConsumer));
 	}
 
 	@PublicApi
 	public DeferredHolder<Item, Item> pickaxe(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		return gear("pickaxe", baseName, factory, (id) -> new BreakableTool(properties.apply(id).pickaxe(tier.get(), 1, -2.8F), tooltipConsumer));
+		return pickaxe(baseName, tier, properties, factory, tooltipConsumer, BreakableTool::new);
+	}
+
+	@PublicApi
+	public DeferredHolder<Item, Item> pickaxe(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer, GearConstructor constructor) {
+		return gear("pickaxe", baseName, factory, (id) -> constructor.create(properties.apply(id).pickaxe(tier.get(), 1, -2.8F), tooltipConsumer));
 	}
 
 	@PublicApi
 	public DeferredHolder<Item, Item> shovel(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		return gear("shovel", baseName, factory, (id) -> new BreakableTool(properties.apply(id).shovel(tier.get(), 1.5F, -3.0F), tooltipConsumer));
+		return shovel(baseName, tier, properties, factory, tooltipConsumer, BreakableTool::new);
+	}
+
+	@PublicApi
+	public DeferredHolder<Item, Item> shovel(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer, GearConstructor constructor) {
+		return gear("shovel", baseName, factory, (id) -> constructor.create(properties.apply(id).shovel(tier.get(), 1.5F, -3.0F), tooltipConsumer));
 	}
 
 	@PublicApi
 	public DeferredHolder<Item, Item> hoe(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer) {
+		return hoe(baseName, tier, properties, factory, tooltipConsumer, BreakableTool::new);
+	}
+
+	@PublicApi
+	public DeferredHolder<Item, Item> hoe(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer, GearConstructor constructor) {
 		return gear("hoe", baseName, factory, (id) -> {
 			ToolMaterial material = tier.get();
-			return new BreakableTool(properties.apply(id).hoe(material, -material.attackDamageBonus(), Math.min(0.0F, material.attackDamageBonus() - 3.0F)), tooltipConsumer);
+			return constructor.create(properties.apply(id).hoe(material, -material.attackDamageBonus(), Math.min(0.0F, material.attackDamageBonus() - 3.0F)), tooltipConsumer);
 		});
 	}
 
