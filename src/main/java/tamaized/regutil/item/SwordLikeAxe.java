@@ -11,9 +11,9 @@ import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 
-public abstract class LootingAxe extends Item {
+public abstract class SwordLikeAxe extends Item {
 
-	public LootingAxe(ToolMaterial tier, Properties properties) {
+	public SwordLikeAxe(ToolMaterial tier, Properties properties) {
 		super(properties.axe(tier, 5F, -3.0F));
 	}
 

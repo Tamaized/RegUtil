@@ -108,7 +108,7 @@ public class ToolAndArmorHelper {
 
 	@PublicApi
 	public DeferredHolder<Item, Item> axe(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		return gear("axe", baseName, factory, (id) -> new BreakableLootingAxe(tier.get(), properties.apply(id), tooltipConsumer));
+		return gear("axe", baseName, factory, (id) -> new BreakableSwordLikeAxe(tier.get(), properties.apply(id), tooltipConsumer));
 	}
 
 	@PublicApi

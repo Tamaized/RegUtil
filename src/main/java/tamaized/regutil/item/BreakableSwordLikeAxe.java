@@ -16,14 +16,14 @@ import tamaized.regutil.ExtraTooltipContext;
 import java.util.function.Consumer;
 
 @Configurable
-public class BreakableLootingAxe extends LootingAxe {
+public class BreakableSwordLikeAxe extends SwordLikeAxe {
 
 	@Autowired
 	private BreakableHelper breakableHelper;
 
 	private final Consumer<ExtraTooltipContext> tooltipConsumer;
 
-	public BreakableLootingAxe(ToolMaterial tier, Properties properties, Consumer<ExtraTooltipContext> tooltipConsumer) {
+	public BreakableSwordLikeAxe(ToolMaterial tier, Properties properties, Consumer<ExtraTooltipContext> tooltipConsumer) {
 		super(tier, properties);
 		this.tooltipConsumer = tooltipConsumer;
 	}
