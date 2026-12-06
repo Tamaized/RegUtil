@@ -23,8 +23,8 @@ public class BreakableSwordLikeAxe extends SwordLikeAxe {
 
 	private final Consumer<ExtraTooltipContext> tooltipConsumer;
 
-	public BreakableSwordLikeAxe(ToolMaterial tier, Properties properties, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		super(tier, properties);
+	public BreakableSwordLikeAxe(Properties properties, Consumer<ExtraTooltipContext> tooltipConsumer) {
+		super(properties);
 		this.tooltipConsumer = tooltipConsumer;
 	}
 

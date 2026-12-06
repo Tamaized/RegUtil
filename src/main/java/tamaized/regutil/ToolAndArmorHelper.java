@@ -107,8 +107,13 @@ public class ToolAndArmorHelper {
 	}
 
 	@PublicApi
-	public DeferredHolder<Item, Item> axe(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		return gear("axe", baseName, factory, (id) -> new BreakableSwordLikeAxe(tier.get(), properties.apply(id), tooltipConsumer));
+	public DeferredHolder<Item, Item> axeHighTier(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer) {
+		return axe(baseName, tier, 5.0F, -3.0F, properties, factory, tooltipConsumer);
+	}
+
+	@PublicApi
+	public DeferredHolder<Item, Item> axe(String baseName, Supplier<ToolMaterial> tier, float attackDamageBaseline, float attackSpeedBaseline, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer) {
+		return gear("axe", baseName, factory, (id) -> new BreakableSwordLikeAxe(properties.apply(id).axe(tier.get(), attackDamageBaseline, attackSpeedBaseline), tooltipConsumer));
 	}
 
 	@PublicApi
@@ -123,7 +128,10 @@ public class ToolAndArmorHelper {
 
 	@PublicApi
 	public DeferredHolder<Item, Item> hoe(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		return gear("hoe", baseName, factory, (id) -> new BreakableTool(properties.apply(id).hoe(tier.get(), -3, 0.0F), tooltipConsumer));
+		return gear("hoe", baseName, factory, (id) -> {
+			ToolMaterial material = tier.get();
+			return new BreakableTool(properties.apply(id).hoe(material, -material.attackDamageBonus(), Math.min(0.0F, material.attackDamageBonus() - 3.0F)), tooltipConsumer);
+		});
 	}
 
 	@PublicApi
