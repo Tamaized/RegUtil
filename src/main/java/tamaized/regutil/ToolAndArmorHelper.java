@@ -118,12 +118,12 @@ public class ToolAndArmorHelper {
 
 	@PublicApi
 	public DeferredHolder<Item, Item> shovel(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		return gear("shovel", baseName, factory, (id) -> new BreakableShovel(tier.get(), properties.apply(id), tooltipConsumer));
+		return gear("shovel", baseName, factory, (id) -> new BreakableTool(properties.apply(id).shovel(tier.get(), 1.5F, -3.0F), tooltipConsumer));
 	}
 
 	@PublicApi
 	public DeferredHolder<Item, Item> hoe(String baseName, Supplier<ToolMaterial> tier, Function<Identifier, Item.Properties> properties, AttributeFactory factory, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		return gear("hoe", baseName, factory, (id) -> new BreakableHoe(tier.get(), properties.apply(id), tooltipConsumer));
+		return gear("hoe", baseName, factory, (id) -> new BreakableTool(properties.apply(id).hoe(tier.get(), -3, 0.0F), tooltipConsumer));
 	}
 
 	@PublicApi

@@ -56,7 +56,7 @@ public class BreakableHelper {
 	}
 
 	public InteractionResult useOn(UseOnContext context, Supplier<InteractionResult> superCall) {
-		return isBroken(context.getItemInHand()) ? InteractionResult.FAIL : superCall.get();
+		return isBroken(context.getItemInHand()) ? InteractionResult.PASS : superCall.get();
 	}
 
 }
