@@ -15,7 +15,7 @@ import tamaized.regutil.ExtraTooltipContext;
 import java.util.function.Consumer;
 
 @Configurable
-public class BreakableHoe extends HoeItem {
+public class BreakableHoe extends Item {
 
 	@Autowired
 	private BreakableHelper breakableHelper;
@@ -23,7 +23,7 @@ public class BreakableHoe extends HoeItem {
 	private final Consumer<ExtraTooltipContext> tooltipConsumer;
 
 	public BreakableHoe(ToolMaterial tier, Properties properties, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		super(tier, -3, 0.0F, properties);
+		super(properties.hoe(tier, -3, 0.0F));
 		this.tooltipConsumer = tooltipConsumer;
 	}
 
