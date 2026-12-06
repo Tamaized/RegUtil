@@ -7,6 +7,8 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.ItemAbility;
 import org.jspecify.annotations.Nullable;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Configurable;
@@ -15,7 +17,7 @@ import tamaized.regutil.ExtraTooltipContext;
 import java.util.function.Consumer;
 
 @Configurable
-public class BreakableShovel extends ShovelItem {
+public class BreakableShovel extends Item {
 
 	@Autowired
 	private BreakableHelper breakableHelper;
@@ -23,7 +25,7 @@ public class BreakableShovel extends ShovelItem {
 	private final Consumer<ExtraTooltipContext> tooltipConsumer;
 
 	public BreakableShovel(ToolMaterial tier, Properties properties, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		super(tier, 1.5F, -3.0F, properties);
+		super(properties.shovel(tier, 1.5F, -3.0F));
 		this.tooltipConsumer = tooltipConsumer;
 	}
 
@@ -32,6 +34,13 @@ public class BreakableShovel extends ShovelItem {
 	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
 		breakableHelper.appendHoverText(stack, context, display, builder, tooltipFlag, tooltipConsumer);
 		super.appendHoverText(stack, context, display, builder, tooltipFlag);
+	}
+
+	@Override
+	public boolean canPerformAction(ItemInstance stack, ItemAbility itemAbility) {
+		if (itemAbility == ItemAbilities.SHOVEL_DOUSE && stack instanceof ItemStack itemStack && breakableHelper.isBroken(itemStack))
+			return false;
+		return super.canPerformAction(stack, itemAbility);
 	}
 
 	@Override
