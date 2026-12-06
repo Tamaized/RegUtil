@@ -133,7 +133,7 @@ repositories {
 }
 
 dependencies {
-//    runtimeOnly "mezz.jei:jei-${project.minecraft_version}-neoforge:${project.jei_version}"
+    runtimeOnly "mezz.jei:jei-${project.jei_version}"
 
 	implementation "tamaized:datagenutil:${project.datagenutil_version}"
 
