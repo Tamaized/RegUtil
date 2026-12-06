@@ -8,7 +8,6 @@ import net.minecraft.world.item.*;
 import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import org.jetbrains.annotations.NotNull;
 import tamaized.beanification.Autowired;
 import tamaized.pkginfoutil.PublicApi;
 import tamaized.regutil.item.*;
@@ -28,7 +27,7 @@ public class RegUtil {
 		@Autowired Registers registers
 	) {
 		modIdProvider.setModId(ModLoadingContext.get().getActiveNamespace());
-		@NotNull IEventBus bus = Objects.requireNonNull(ModLoadingContext.get().getActiveContainer().getEventBus());
+		IEventBus bus =Objects.requireNonNull(ModLoadingContext.get().getActiveContainer().getEventBus());
 		registers.create(Registries.ITEM); // Pre-Bake the Item DeferredRegister for ToolAndArmorHelper
 		registers.getRegisters().forEach(register -> register.register(bus));
 	}

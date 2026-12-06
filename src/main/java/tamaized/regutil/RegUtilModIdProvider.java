@@ -1,8 +1,8 @@
 package tamaized.regutil;
 
+import org.jspecify.annotations.Nullable;
 import tamaized.beanification.Component;
 
-import javax.annotation.Nullable;
 import java.util.Optional;
 
 @Component
