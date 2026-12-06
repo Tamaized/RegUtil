@@ -73,7 +73,7 @@ public class BreakableArmor extends Item {
 	}
 
 	@Override
-	public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @org.jetbrains.annotations.Nullable T entity, Consumer<Item> onBroken) {
+	public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<ItemStack> onBroken) {
 		return breakableHelper.damageItem(stack, amount, onBroken);
 	}
 

@@ -33,10 +33,10 @@ public class BreakableHelper {
 		tooltipConsumer.accept(new ExtraTooltipContext(stack, context.level(), builder, tooltipFlag));
 	}
 
-	public int damageItem(ItemStack stack, int amount, Consumer<Item> onBroken) {
+	public int damageItem(ItemStack stack, int amount, Consumer<ItemStack> onBroken) {
 		int remaining = (stack.getMaxDamage() - 1) - stack.getDamageValue();
 		if (amount >= remaining)
-			onBroken.accept(stack.getItem());
+			onBroken.accept(stack);
 		return Math.min(remaining, amount);
 	}
 
