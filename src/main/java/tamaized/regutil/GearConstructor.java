@@ -10,4 +10,5 @@ import java.util.function.Consumer;
 public interface GearConstructor {
 
 	Item create(Item.Properties properties, Consumer<ExtraTooltipContext> tooltipConsumer);
+
 }
